@@ -13,8 +13,8 @@ interface PeekDrawerProps {
 }
 
 /**
- * Compact bottom pull-up card shown during Clues and Discussion
- * so players can discreetly re-check their secret word anytime before voting.
+ * Discreet bottom page-lift strip during Clues & Discussion
+ * so players can lift slightly to re-check their secret word anytime before voting.
  */
 export const PeekDrawer: React.FC<PeekDrawerProps> = ({
   role,
@@ -28,7 +28,7 @@ export const PeekDrawer: React.FC<PeekDrawerProps> = ({
   if (!role) return null;
 
   return (
-    <div className="relative shrink-0 px-3 pt-1">
+    <div className="relative shrink-0 px-4 pb-safe pt-2">
       <SlideRevealCard
         role={role}
         secretWord={secretWord}

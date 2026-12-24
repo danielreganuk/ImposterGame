@@ -36,50 +36,46 @@ export const VoteRevealScreen: React.FC<VoteRevealScreenProps> = ({
     reveal.isTie && !reveal.isTieBreaker
       ? 'Start Tie-Breaker Vote'
       : reveal.isTie
-      ? 'Reveal the Imposter!'
-      : `Reveal ${eliminatedPlayer?.name ?? 'Suspect'}’s Identity!`;
+      ? 'Reveal the Imposter'
+      : `Reveal ${eliminatedPlayer?.name ?? 'Suspect'}’s Identity`;
 
   return (
     <div className="flex-1 flex flex-col px-4 pb-safe pt-2 min-h-0">
-      {/* Headline Banner */}
+      {/* Matte Editorial Theatre Headline */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-        className={`rounded-[1.75rem] p-4 text-center border mb-3 shrink-0 ${
-          reveal.isTie
-            ? 'bg-gradient-to-r from-amber-500/25 via-rose-500/25 to-amber-500/25 border-amber-300/60'
-            : 'bg-gradient-to-b from-amber-400/20 to-rose-500/15 border-amber-300/45'
-        }`}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-[1.5rem] bg-[#292521] border border-[#F5EFE4]/15 p-4 text-center mb-3 shrink-0"
       >
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/30 text-[11px] font-extrabold uppercase tracking-widest text-amber-200 mb-1.5">
+        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#3A342E] text-[11px] font-bold uppercase tracking-[0.16em] text-[#E8B243] mb-1.5">
           {reveal.isTie ? (
             <>
-              <Flame className="w-3.5 h-3.5 text-amber-300" />
+              <Flame className="w-3.5 h-3.5" />
               <span>Votes Are In</span>
             </>
           ) : (
             <>
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Sparkles className="w-3.5 h-3.5" />
               <span>The Group Has Spoken</span>
             </>
           )}
         </div>
 
-        <h1 className="font-display font-bold text-3xl text-white leading-tight">
+        <h1 className="font-display font-bold text-3xl text-[#FFFDF9] leading-tight">
           {reveal.isTie
             ? reveal.isTieBreaker
               ? 'Still Tied!'
               : 'It’s a Tie!'
-            : `${eliminatedPlayer?.name ?? 'Suspect'} Voted Out!`}
+            : `${eliminatedPlayer?.name ?? 'Suspect'} Voted Out`}
         </h1>
 
-        <p className="text-xs font-semibold text-white/75 mt-1">
+        <p className="text-xs font-medium text-[#C5BCB0] mt-1">
           {reveal.isTie && !reveal.isTieBreaker
-            ? 'Time for a head-to-head runoff vote between the tied players!'
+            ? 'Time for a head-to-head runoff vote between the tied players.'
             : reveal.isTie
             ? 'The group couldn’t agree — did the Imposter slip away?'
-            : 'Were they really the Imposter, or did you just blame a friend?'}
+            : 'Were they really the Imposter, or did you blame a friend?'}
         </p>
       </motion.div>
 
@@ -94,13 +90,17 @@ export const VoteRevealScreen: React.FC<VoteRevealScreenProps> = ({
           return (
             <motion.div
               key={tally.playerId}
-              initial={{ opacity: 0, x: -24 }}
+              initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.12 + idx * 0.1, type: 'spring', stiffness: 300, damping: 25 }}
+              transition={{
+                delay: 0.1 + idx * 0.08,
+                duration: 0.32,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={`rounded-2xl p-3 border relative overflow-hidden ${
                 isTop
-                  ? 'bg-rose-500/20 border-amber-300/65 shadow-[0_0_24px_rgba(244,63,94,0.25)]'
-                  : 'bg-white/7 border-white/12'
+                  ? 'bg-[#312A24] border-[#E8B243]'
+                  : 'bg-[#26221F] border-[#F5EFE4]/10'
               }`}
             >
               <div className="flex items-center justify-between gap-3 relative z-10">
@@ -112,16 +112,16 @@ export const VoteRevealScreen: React.FC<VoteRevealScreenProps> = ({
                     ringHighlight={isTop}
                   />
                   <div className="min-w-0">
-                    <div className="font-display font-bold text-base text-white truncate flex items-center gap-1.5">
+                    <div className="font-display font-bold text-base text-[#FFFDF9] truncate flex items-center gap-1.5">
                       <span>{target.name}</span>
                       {isTop && (
-                        <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-300 text-[#261400]">
-                          {reveal.isTie ? 'TIED' : 'MOST VOTES'}
+                        <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#E8B243] text-[#1D1A16]">
+                          {reveal.isTie ? 'Tied' : 'Most Votes'}
                         </span>
                       )}
                     </div>
                     {tally.voterIds.length > 0 && (
-                      <div className="text-[11px] font-semibold text-white/60 truncate">
+                      <div className="text-[11px] font-medium text-[#B5ABA0] truncate">
                         Voted by:{' '}
                         {tally.voterIds
                           .map(
@@ -135,25 +135,23 @@ export const VoteRevealScreen: React.FC<VoteRevealScreenProps> = ({
                   </div>
                 </div>
 
-                <div className="font-display font-bold text-2xl text-white shrink-0 px-2">
+                <div className="font-mono-code font-bold text-2xl text-[#FFFDF9] shrink-0 px-2">
                   {tally.count}
                 </div>
               </div>
 
-              {/* Animated Progress Bar */}
-              <div className="mt-2 h-2.5 w-full rounded-full bg-black/35 overflow-hidden">
+              {/* Clean Matte Progress Bar */}
+              <div className="mt-2 h-2 w-full rounded-full bg-black/35 overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: tally.count > 0 ? `${pct}%` : '0%' }}
                   transition={{
-                    delay: 0.25 + idx * 0.1,
-                    duration: 0.65,
+                    delay: 0.2 + idx * 0.08,
+                    duration: 0.6,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={`h-full rounded-full ${
-                    isTop
-                      ? 'bg-gradient-to-r from-amber-300 via-orange-400 to-rose-500'
-                      : 'bg-white/35'
+                    isTop ? 'bg-[#D95334]' : 'bg-[#8F8579]'
                   }`}
                 />
               </div>
@@ -166,7 +164,7 @@ export const VoteRevealScreen: React.FC<VoteRevealScreenProps> = ({
       <div className="pt-2 shrink-0">
         {isHost ? (
           <TactileButton
-            variant={reveal.isTie ? 'gold' : 'coral'}
+            variant={reveal.isTie ? 'ochre' : 'primary'}
             size="lg"
             fullWidth
             icon={<ArrowRight className="w-5 h-5" />}
@@ -175,7 +173,7 @@ export const VoteRevealScreen: React.FC<VoteRevealScreenProps> = ({
             {actionLabel}
           </TactileButton>
         ) : (
-          <div className="rounded-2xl bg-white/8 border border-white/15 px-4 py-3.5 text-center text-sm font-bold text-amber-100/85">
+          <div className="rounded-2xl bg-[#292521] border border-[#F5EFE4]/15 px-4 py-3.5 text-center text-sm font-semibold text-[#D6CEC2]">
             Waiting for the host to reveal...
           </div>
         )}

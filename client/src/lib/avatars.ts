@@ -1,20 +1,20 @@
 export interface AvatarPalette {
   bg: string;
-  ring: string;
-  shadow: string;
+  border: string;
 }
 
+// Curated matte tabletop / risograph studio pigments (zero neon)
 export const AVATAR_PALETTES: AvatarPalette[] = [
-  { bg: 'from-rose-400 to-pink-600', ring: '#FB7185', shadow: '#BE123C' },
-  { bg: 'from-amber-300 to-orange-500', ring: '#FBBF24', shadow: '#C2410C' },
-  { bg: 'from-emerald-400 to-teal-600', ring: '#34D399', shadow: '#0F766E' },
-  { bg: 'from-sky-400 to-blue-600', ring: '#38BDF8', shadow: '#1D4ED8' },
-  { bg: 'from-violet-400 to-purple-600', ring: '#A78BFA', shadow: '#6D28D9' },
-  { bg: 'from-fuchsia-400 to-pink-600', ring: '#E879F9', shadow: '#A21CAF' },
-  { bg: 'from-lime-400 to-emerald-500', ring: '#A3E635', shadow: '#15803D' },
-  { bg: 'from-cyan-300 to-teal-500', ring: '#22D3EE', shadow: '#0E7490' },
-  { bg: 'from-orange-400 to-red-500', ring: '#FB923C', shadow: '#B91C1C' },
-  { bg: 'from-indigo-400 to-blue-600', ring: '#818CF8', shadow: '#3730A3' },
+  { bg: '#D95D39', border: '#9A381D' }, // Terracotta
+  { bg: '#E3A83B', border: '#A37219' }, // Mustard Ochre
+  { bg: '#3B7A57', border: '#224E35' }, // Botanical Pine
+  { bg: '#3F6C99', border: '#25476B' }, // Denim Cobalt
+  { bg: '#8C4A6B', border: '#5D2B44' }, // Mulberry Plum
+  { bg: '#C96A5B', border: '#8F3F33' }, // Clay Coral
+  { bg: '#5B8266', border: '#385741' }, // Sage Leaf
+  { bg: '#2F6F73', border: '#1B494C' }, // Deep Teal
+  { bg: '#B55239', border: '#7D321F' }, // Brick Red
+  { bg: '#6C5E96', border: '#463A69' }, // Wisteria Slate
 ];
 
 export const AVATAR_LABELS = [

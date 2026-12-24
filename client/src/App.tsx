@@ -276,12 +276,12 @@ export default function App() {
                 initial={{ opacity: 0, y: -14, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.94 }}
-                className={`px-3.5 py-2 rounded-full text-xs font-extrabold shadow-xl border backdrop-blur-md text-center ${
+                className={`px-3.5 py-2 rounded-full text-xs font-bold shadow-lg border-[1.5px] border-[#1D1A16] text-center ${
                   t.tone === 'warning'
-                    ? 'bg-rose-600/92 border-rose-300/50 text-white'
+                    ? 'bg-[#A82B2B] text-[#FFFDF9]'
                     : t.tone === 'success'
-                    ? 'bg-emerald-500/92 border-emerald-200/50 text-[#04261E]'
-                    : 'bg-[#1C1740]/92 border-white/25 text-white'
+                    ? 'bg-[#255C43] text-[#FFFDF9]'
+                    : 'bg-[#1D1A16] text-[#FFFDF9]'
                 }`}
               >
                 {t.message}

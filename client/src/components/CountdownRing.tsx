@@ -7,15 +7,17 @@ interface CountdownRingProps {
   size?: number;
   strokeWidth?: number;
   accentColor?: string;
+  darkSurface?: boolean;
 }
 
 export const CountdownRing: React.FC<CountdownRingProps> = ({
   endsAt,
   totalSeconds,
   serverOffsetMs,
-  size = 92,
-  strokeWidth = 7,
-  accentColor = '#FBBF24',
+  size = 86,
+  strokeWidth = 6,
+  accentColor = '#D95334',
+  darkSurface = false,
 }) => {
   const [remainingMs, setRemainingMs] = useState<number>(() => {
     if (!endsAt) return 0;
@@ -54,7 +56,11 @@ export const CountdownRing: React.FC<CountdownRingProps> = ({
   const display =
     mins > 0 ? `${mins}:${String(secs).padStart(2, '0')}` : `${secs}s`;
 
-  const strokeColor = isExpired || isUrgent ? '#FB7185' : accentColor;
+  const strokeColor = isExpired || isUrgent ? '#A82B2B' : accentColor;
+  const trackColor = darkSurface
+    ? 'rgba(245,239,228,0.16)'
+    : 'rgba(29,26,22,0.12)';
+  const fillColor = darkSurface ? 'rgba(0,0,0,0.22)' : '#FFFDF9';
 
   return (
     <div
@@ -68,8 +74,8 @@ export const CountdownRing: React.FC<CountdownRingProps> = ({
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          fill="rgba(0,0,0,0.22)"
-          stroke="rgba(255,255,255,0.12)"
+          fill={fillColor}
+          stroke={trackColor}
           strokeWidth={strokeWidth}
         />
         <circle
@@ -87,11 +93,19 @@ export const CountdownRing: React.FC<CountdownRingProps> = ({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className={`font-display font-bold leading-none ${
-            size >= 90 ? 'text-2xl' : 'text-base'
-          } ${isExpired || isUrgent ? 'text-rose-300' : 'text-white'}`}
+          className={`font-mono-code font-bold leading-none ${
+            size >= 90 ? 'text-xl' : 'text-sm'
+          } ${
+            isExpired || isUrgent
+              ? darkSurface
+                ? 'text-[#F29D8C]'
+                : 'text-[#A82B2B]'
+              : darkSurface
+              ? 'text-[#F5EFE4]'
+              : 'text-[#1D1A16]'
+          }`}
         >
-          {isExpired ? 'TIME!' : display}
+          {isExpired ? 'TIME' : display}
         </span>
       </div>
     </div>

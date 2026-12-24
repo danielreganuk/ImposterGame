@@ -27,44 +27,46 @@ export const WordRevealScreen: React.FC<WordRevealScreenProps> = ({
   return (
     <div className="flex-1 flex flex-col justify-between min-h-0">
       {/* Top & Middle Content */}
-      <div className="flex-1 flex flex-col px-5 pt-2 pb-2 overflow-y-auto no-scrollbar">
-        {/* Category Showcase Card */}
+      <div className="flex-1 flex flex-col px-4 pt-2 pb-2 overflow-y-auto no-scrollbar">
+        {/* Printed Category Card */}
         <motion.div
-          initial={{ opacity: 0, y: -10, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          className="rounded-[1.85rem] bg-gradient-to-br from-emerald-400/18 via-teal-400/10 to-black/25 border border-emerald-300/30 p-5 text-center shadow-xl backdrop-blur-md"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="card-paper-ink rounded-[1.5rem] p-5 text-center"
         >
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-emerald-200/80 mb-1.5">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7A6F5E] mb-1">
             <Lock className="w-3 h-3" />
             <span>Round {state.roundNumber} Category</span>
           </span>
           <div className="flex items-center justify-center gap-2.5 mt-1">
-            <span className="text-4xl">{state.category?.emoji ?? '🎯'}</span>
-            <h1 className="font-display font-bold text-3xl text-white tracking-wide">
+            <span className="text-3xl">{state.category?.emoji ?? '🎯'}</span>
+            <h1 className="font-display font-bold text-3xl text-[#1D1A16] tracking-tight">
               {state.category?.name ?? 'Category'}
             </h1>
           </div>
-          <p className="mt-2 text-xs font-semibold text-emerald-100/70">
-            Everyone knows the category —{' '}
-            {state.imposterCountInRound === 1
-              ? '1 Imposter'
-              : `${state.imposterCountInRound} Imposters`}{' '}
-            will have to bluff!
+          <p className="mt-2 text-xs font-medium text-[#6B6153]">
+            Everyone sees the category —{' '}
+            <span className="font-bold text-[#1D1A16]">
+              {state.imposterCountInRound === 1
+                ? '1 Imposter'
+                : `${state.imposterCountInRound} Imposters`}
+            </span>{' '}
+            will have to bluff.
           </p>
         </motion.div>
 
-        {/* Live Card-View Tracker (shows who has peeked, NEVER shows roles!) */}
-        <div className="mt-4">
-          <div className="flex items-center justify-between px-1 mb-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-100/75 flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5 text-emerald-300" />
+        {/* Live Card-View Tracker (shows who has peeked, never roles) */}
+        <div className="mt-5">
+          <div className="flex items-center justify-between px-1 mb-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#5E5447] flex items-center gap-1.5">
+              <Eye className="w-3.5 h-3.5 text-[#2F6F73]" />
               <span>Who’s Peeked</span>
             </span>
             <span
-              className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+              className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
                 allViewed
-                  ? 'bg-emerald-400/25 text-emerald-200'
-                  : 'bg-white/10 text-white/75'
+                  ? 'bg-[#DCEAD9] border-[#255C43]/30 text-[#1D4E37]'
+                  : 'bg-[#FFFDF9] border-[#1D1A16]/12 text-[#5E5447]'
               }`}
             >
               {viewedCount} / {activePlayers.length} ready
@@ -77,8 +79,8 @@ export const WordRevealScreen: React.FC<WordRevealScreenProps> = ({
                 key={p.id}
                 className={`inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full border transition-all ${
                   p.hasViewedCard
-                    ? 'bg-emerald-400/20 border-emerald-300/45 text-emerald-50 shadow-sm'
-                    : 'bg-white/6 border-white/12 text-white/60'
+                    ? 'bg-[#FFFDF9] border-[#255C43] text-[#1D1A16] shadow-2xs'
+                    : 'bg-[#E5DEC9]/65 border-[#1D1A16]/10 text-[#6B6153]'
                 }`}
               >
                 <PlayerAvatar
@@ -91,9 +93,9 @@ export const WordRevealScreen: React.FC<WordRevealScreenProps> = ({
                   {p.name}
                 </span>
                 {p.hasViewedCard ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#255C43] shrink-0" />
                 ) : (
-                  <span className="w-2 h-2 rounded-full bg-white/30 animate-pulse shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[#B5AA9A] animate-pulse shrink-0" />
                 )}
               </div>
             ))}
@@ -102,32 +104,31 @@ export const WordRevealScreen: React.FC<WordRevealScreenProps> = ({
 
         {/* Host Action Button */}
         {isHost && (
-          <div className="mt-4 pt-1">
+          <div className="mt-5">
             <TactileButton
-              variant={allViewed ? 'gold' : 'glass'}
+              variant={allViewed ? 'forest' : 'paper'}
               size="md"
               fullWidth
               icon={<ArrowRight className="w-5 h-5" />}
               onClick={onStartClues}
             >
               {allViewed
-                ? 'Everyone Peeked — Start Clues!'
+                ? 'Everyone Peeked — Start Clues'
                 : 'Start Clues Anyway'}
             </TactileButton>
           </div>
         )}
 
         {!me?.inCurrentRound && (
-          <div className="mt-4 rounded-2xl bg-white/10 border border-white/15 p-4 text-center text-sm font-bold text-white/85">
-            You joined mid-round — sit tight and you’ll be dealt into the very
-            next round!
+          <div className="mt-4 rounded-2xl bg-[#FFFDF9] border border-[#1D1A16]/15 p-4 text-center text-sm font-semibold text-[#5E5447]">
+            You joined mid-round — you’ll be dealt in automatically next round!
           </div>
         )}
       </div>
 
-      {/* Signature Bottom Tactile Concealed Card */}
+      {/* Compact, Discreet Page-Lift Reveal Strip at the Bottom */}
       {state.yourRole && (
-        <div className="px-3 shrink-0">
+        <div className="px-4 pb-safe pt-2 shrink-0">
           <SlideRevealCard
             role={state.yourRole}
             secretWord={state.yourSecretWord}

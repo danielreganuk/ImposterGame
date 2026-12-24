@@ -41,16 +41,17 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
     haptics.win();
     sound.victory();
 
+    // Matte risograph confetti palette
     const colors =
       summary.outcome === 'crew_wins'
-        ? ['#34D399', '#FBBF24', '#FFFFFF', '#38BDF8']
-        : ['#F43F5E', '#E879F9', '#FBBF24', '#FFFFFF'];
+        ? ['#255C43', '#E8B243', '#D95334', '#FFFDF9']
+        : ['#D95D39', '#E8B243', '#C96A5B', '#F5EFE4'];
 
     try {
       confetti({
-        particleCount: 70,
-        spread: 68,
-        origin: { y: 0.35 },
+        particleCount: 60,
+        spread: 64,
+        origin: { y: 0.32 },
         colors,
         disableForReducedMotion: true,
       });
@@ -87,14 +88,14 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
     switch (summary.outcome) {
       case 'crew_wins':
         return summary.imposterGuess
-          ? `Caught red-handed! They guessed “${summary.imposterGuess}” — wrong!`
-          : 'You caught the Imposter and kept the secret word safe!';
+          ? `Caught red-handed! They guessed “${summary.imposterGuess}” — not quite.`
+          : 'You caught the Imposter and kept the secret word safe.';
       case 'imposter_guessed_word':
         return `Caught, but guessed “${summary.imposterGuess}” and nailed the secret word!`;
       case 'imposter_survived_tie':
-        return 'Two tied votes meant nobody was eliminated — Imposter takes the round!';
+        return 'Two tied votes meant nobody was eliminated — Imposter takes the round.';
       case 'imposter_avoided':
-        return `${eliminatedPlayer?.name ?? 'An innocent player'} was innocent! The Imposter blended right in.`;
+        return `${eliminatedPlayer?.name ?? 'An innocent player'} was innocent — the Imposter blended right in.`;
     }
   })();
 
@@ -108,51 +109,85 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
   return (
     <div className="flex-1 flex flex-col px-4 pb-safe pt-1 min-h-0">
       <div className="flex-1 overflow-y-auto no-scrollbar space-y-3 pb-3">
-        {/* Dramatic Winner Hero Card */}
+        {/* Outcome Card */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-          className={`rounded-[2rem] p-5 text-center border-2 shadow-2xl ${
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className={`rounded-[1.75rem] p-5 text-center border-2 ${
             crewWon
-              ? 'bg-gradient-to-b from-emerald-400/28 via-teal-500/18 to-black/35 border-emerald-300/70'
-              : 'bg-gradient-to-b from-fuchsia-500/32 via-rose-600/22 to-black/40 border-fuchsia-300/70'
+              ? 'bg-[#FFFDF9] border-[#1D1A16] shadow-[0_4px_0_#1D1A16] text-[#1D1A16]'
+              : 'bg-[#3A2540] border-[#E8B243]/55 text-[#FFFDF9] shadow-xl'
           }`}
         >
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 text-[11px] font-extrabold uppercase tracking-widest text-amber-200 mb-2">
+          <div
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.16em] mb-2 ${
+              crewWon
+                ? 'bg-[#DCEAD9] text-[#1D4E37]'
+                : 'bg-[#513459] text-[#F1C9B8]'
+            }`}
+          >
             {crewWon ? (
               <>
-                <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Round {summary.roundNumber} Victory</span>
               </>
             ) : (
               <>
-                <ShieldAlert className="w-3.5 h-3.5 text-rose-300" />
+                <ShieldAlert className="w-3.5 h-3.5" />
                 <span>Bluff Mastered</span>
               </>
             )}
           </div>
 
-          <h1 className="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+          <h1 className="font-display font-bold text-3xl sm:text-[2.1rem] leading-tight">
             {headline}
           </h1>
-          <p className="mt-1.5 text-xs sm:text-sm font-semibold text-white/85 max-w-[300px] mx-auto">
+          <p
+            className={`mt-1.5 text-xs sm:text-sm font-medium max-w-[290px] mx-auto ${
+              crewWon ? 'text-[#5E5447]' : 'text-[#DFD0E4]'
+            }`}
+          >
             {subtext}
           </p>
 
-          {/* Secret Word & Imposter Reveal Pill Row */}
+          {/* Secret Word & Imposter Reveal */}
           <div className="mt-4 grid grid-cols-2 gap-2.5 text-left">
-            <div className="rounded-2xl bg-black/30 border border-white/15 p-3">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-white/55">
+            <div
+              className={`rounded-2xl p-3 border ${
+                crewWon
+                  ? 'bg-[#F5EFE4] border-[#1D1A16]/12'
+                  : 'bg-[#28182C] border-[#FFFDF9]/12'
+              }`}
+            >
+              <div
+                className={`text-[10px] font-bold uppercase tracking-wider ${
+                  crewWon ? 'text-[#7A6F5E]' : 'text-[#C8B2CE]'
+                }`}
+              >
                 {summary.category.emoji} Secret Word
               </div>
-              <div className="font-display font-bold text-lg text-amber-300 leading-tight mt-0.5 break-words">
+              <div
+                className={`font-display font-bold text-lg leading-tight mt-0.5 break-words ${
+                  crewWon ? 'text-[#1D1A16]' : 'text-[#E8B243]'
+                }`}
+              >
                 {summary.secretWord}
               </div>
             </div>
 
-            <div className="rounded-2xl bg-black/30 border border-white/15 p-3">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-rose-200/75">
+            <div
+              className={`rounded-2xl p-3 border ${
+                crewWon
+                  ? 'bg-[#F5EFE4] border-[#1D1A16]/12'
+                  : 'bg-[#28182C] border-[#FFFDF9]/12'
+              }`}
+            >
+              <div
+                className={`text-[10px] font-bold uppercase tracking-wider ${
+                  crewWon ? 'text-[#9E2A2B]' : 'text-[#F1C9B8]'
+                }`}
+              >
                 {imposters.length > 1 ? 'The Imposters' : 'The Imposter'}
               </div>
               <div className="mt-1 flex items-center gap-1.5 flex-wrap">
@@ -166,7 +201,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                       colorIndex={imp.colorIndex}
                       size="xs"
                     />
-                    <span className="font-display font-bold text-base text-white truncate">
+                    <span className="font-display font-bold text-base truncate">
                       {imp.name}
                     </span>
                   </div>
@@ -179,24 +214,24 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
         {/* Match Winner Banner when final round completes */}
         {state.isMatchOver && matchWinner && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="rounded-[1.75rem] bg-gradient-to-r from-amber-400/30 via-yellow-300/25 to-orange-400/30 border-2 border-amber-300/80 p-4 flex items-center gap-3.5 shadow-xl"
+            transition={{ delay: 0.15 }}
+            className="rounded-[1.5rem] bg-[#E8B243] text-[#1D1A16] border-2 border-[#1D1A16] shadow-[0_4px_0_#1D1A16] p-4 flex items-center gap-3.5"
           >
-            <div className="w-12 h-12 rounded-2xl bg-amber-300 text-[#261400] flex items-center justify-center shrink-0 shadow-md">
-              <Crown className="w-7 h-7" />
+            <div className="w-11 h-11 rounded-xl bg-[#FFFDF9] border-[1.5px] border-[#1D1A16] flex items-center justify-center shrink-0">
+              <Crown className="w-6 h-6 text-[#1D1A16]" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-extrabold uppercase tracking-widest text-amber-200">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-[#5C3F08]">
                 Match Champion ({state.settings.totalRounds} Rounds)
               </div>
-              <div className="font-display font-bold text-2xl text-white truncate">
+              <div className="font-display font-bold text-2xl text-[#1D1A16] truncate">
                 {matchWinner.name}
               </div>
             </div>
             {state.settings.competitiveScoring && (
-              <div className="font-display font-bold text-2xl text-amber-200 shrink-0">
+              <div className="font-mono-code font-bold text-xl text-[#1D1A16] shrink-0">
                 {matchWinner.score} pts
               </div>
             )}
@@ -205,13 +240,27 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
 
         {/* Cumulative Leaderboard */}
         {state.settings.competitiveScoring && (
-          <div className="rounded-[1.75rem] bg-black/25 border border-white/12 p-3.5">
+          <div
+            className={`rounded-[1.5rem] p-3.5 border ${
+              crewWon
+                ? 'bg-[#FFFDF9] border-[#1D1A16]/14 shadow-2xs'
+                : 'bg-[#221426] border-[#FFFDF9]/12'
+            }`}
+          >
             <div className="flex items-center justify-between mb-2.5 px-1">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-white/75 flex items-center gap-1.5">
-                <Trophy className="w-3.5 h-3.5 text-amber-300" />
+              <span
+                className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
+                  crewWon ? 'text-[#544B3F]' : 'text-[#DFD0E4]'
+                }`}
+              >
+                <Trophy className="w-3.5 h-3.5 text-[#C9881E]" />
                 <span>Leaderboard</span>
               </span>
-              <span className="text-[11px] font-bold text-white/50">
+              <span
+                className={`text-[11px] font-semibold ${
+                  crewWon ? 'text-[#7A6F5E]' : 'text-[#B5A0BC]'
+                }`}
+              >
                 {state.settings.totalRounds > 0
                   ? `Round ${state.roundNumber} of ${state.settings.totalRounds}`
                   : `Round ${state.roundNumber}`}
@@ -224,27 +273,33 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                 const isImp = summary.imposterIds.includes(p.id);
                 const rankBadge =
                   idx === 0
-                    ? 'bg-amber-400 text-[#261400]'
+                    ? 'bg-[#E8B243] text-[#1D1A16] border border-[#1D1A16]'
                     : idx === 1
-                    ? 'bg-slate-200 text-slate-900'
+                    ? 'bg-[#DEDAD2] text-[#1D1A16]'
                     : idx === 2
-                    ? 'bg-amber-700 text-amber-50'
-                    : 'bg-white/10 text-white/70';
+                    ? 'bg-[#C98A5B] text-[#FFFDF9]'
+                    : crewWon
+                    ? 'bg-[#EFE8DA] text-[#6B6153]'
+                    : 'bg-[#3A2540] text-[#C8B2CE]';
 
                 return (
                   <motion.div
                     key={p.id}
-                    initial={{ opacity: 0, x: -12 }}
+                    initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + idx * 0.05 }}
+                    transition={{ delay: 0.08 + idx * 0.04 }}
                     className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl border ${
-                      p.id === state.youId
-                        ? 'bg-white/14 border-white/30'
-                        : 'bg-white/5 border-white/8'
+                      crewWon
+                        ? p.id === state.youId
+                          ? 'bg-[#F5EFE4] border-[#1D1A16]/30'
+                          : 'bg-[#FAF6EE] border-[#1D1A16]/8'
+                        : p.id === state.youId
+                        ? 'bg-[#3B2642] border-[#E8B243]/45'
+                        : 'bg-[#2E1C33] border-[#FFFDF9]/8'
                     }`}
                   >
                     <span
-                      className={`w-6 h-6 rounded-lg font-display font-bold text-xs flex items-center justify-center shrink-0 ${rankBadge}`}
+                      className={`w-6 h-6 rounded-lg font-mono-code font-bold text-xs flex items-center justify-center shrink-0 ${rankBadge}`}
                     >
                       {idx + 1}
                     </span>
@@ -255,23 +310,23 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                       connected={p.connected}
                     />
                     <div className="min-w-0 flex-1 flex items-center gap-1.5">
-                      <span className="font-bold text-sm text-white truncate">
+                      <span className="font-bold text-sm truncate">
                         {p.name}
                       </span>
                       {isImp && (
-                        <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-rose-500/35 text-rose-100 shrink-0">
-                          IMP
+                        <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#A82B2B] text-[#FFFDF9] shrink-0">
+                          Imp
                         </span>
                       )}
                     </div>
 
                     {delta > 0 && (
-                      <span className="text-xs font-extrabold text-emerald-300 bg-emerald-400/15 px-2 py-0.5 rounded-full">
+                      <span className="text-xs font-bold text-[#1D4E37] bg-[#DCEAD9] px-2 py-0.5 rounded-full">
                         +{delta}
                       </span>
                     )}
 
-                    <span className="font-display font-bold text-base text-white w-11 text-right shrink-0">
+                    <span className="font-mono-code font-bold text-base w-10 text-right shrink-0">
                       {p.score}
                     </span>
                   </motion.div>
@@ -288,7 +343,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
           <>
             <div className="flex gap-2">
               <TactileButton
-                variant="glass"
+                variant={crewWon ? 'paper' : 'subtleDark'}
                 size="md"
                 icon={<SlidersHorizontal className="w-4 h-4" />}
                 onClick={onOpenSettings}
@@ -300,7 +355,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
 
               {state.isMatchOver ? (
                 <TactileButton
-                  variant="gold"
+                  variant="ochre"
                   size="md"
                   fullWidth
                   disabled={connectedCount < 3}
@@ -311,7 +366,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                 </TactileButton>
               ) : (
                 <TactileButton
-                  variant="gold"
+                  variant={crewWon ? 'forest' : 'ochre'}
                   size="md"
                   fullWidth
                   disabled={connectedCount < 3}
@@ -329,7 +384,11 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
               <button
                 type="button"
                 onClick={onReturnToLobby}
-                className="w-full py-1.5 text-xs font-bold text-white/60 hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className={`w-full py-1.5 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer ${
+                  crewWon
+                    ? 'text-[#5E5447] hover:text-[#1D1A16]'
+                    : 'text-[#C8B2CE] hover:text-[#FFFDF9]'
+                }`}
               >
                 <Home className="w-3.5 h-3.5" />
                 <span>Back to Lobby</span>
@@ -337,9 +396,15 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
             )}
           </>
         ) : (
-          <div className="rounded-2xl bg-white/8 border border-white/15 px-4 py-3.5 text-center text-sm font-bold text-white/85">
+          <div
+            className={`rounded-2xl border px-4 py-3.5 text-center text-sm font-semibold ${
+              crewWon
+                ? 'bg-[#FFFDF9] border-[#1D1A16]/14 text-[#4A4238]'
+                : 'bg-[#3A2540] border-[#FFFDF9]/14 text-[#DFD0E4]'
+            }`}
+          >
             Waiting for{' '}
-            <span className="text-amber-300">
+            <span className="font-bold">
               {state.players.find((p) => p.isHost)?.name ?? 'Host'}
             </span>{' '}
             to start {state.isMatchOver ? 'a new match' : 'the next round'}...

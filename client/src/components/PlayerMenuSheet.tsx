@@ -25,16 +25,16 @@ export const PlayerMenuSheet: React.FC<PlayerMenuSheetProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-[#1D1A16]/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={onClose}
         >
           <motion.div
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 34 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[430px] bg-gradient-to-b from-[#1E2459] to-[#11153A] border-t sm:border border-white/20 rounded-t-[2rem] sm:rounded-[2rem] p-5 pb-safe shadow-2xl"
+            className="w-full max-w-[430px] bg-[#F7F2E8] text-[#1D1A16] border-t-2 sm:border-2 border-[#1D1A16] rounded-t-[1.75rem] sm:rounded-[1.75rem] p-5 pb-safe shadow-2xl"
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
@@ -45,10 +45,10 @@ export const PlayerMenuSheet: React.FC<PlayerMenuSheetProps> = ({
                   connected={player.connected}
                 />
                 <div>
-                  <h3 className="font-display font-bold text-xl text-white">
+                  <h3 className="font-display font-bold text-xl text-[#1D1A16]">
                     {player.name}
                   </h3>
-                  <p className="text-xs font-semibold text-white/55">
+                  <p className="text-xs font-medium text-[#6B6153]">
                     {player.connected ? 'Connected' : 'Reconnecting...'}
                   </p>
                 </div>
@@ -56,7 +56,7 @@ export const PlayerMenuSheet: React.FC<PlayerMenuSheetProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#1D1A16]/8 hover:bg-[#1D1A16]/14 flex items-center justify-center text-[#1D1A16] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -64,7 +64,7 @@ export const PlayerMenuSheet: React.FC<PlayerMenuSheetProps> = ({
 
             <div className="space-y-2.5">
               <TactileButton
-                variant="gold"
+                variant="ochre"
                 size="md"
                 fullWidth
                 disabled={!player.connected}

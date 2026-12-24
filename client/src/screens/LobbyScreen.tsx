@@ -84,26 +84,26 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
 
   return (
     <div className="flex-1 flex flex-col px-4 pb-safe pt-1 min-h-0">
-      {/* Ticket-Style Join Code Card */}
+      {/* Printed Ticket Join Code Card */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="relative rounded-[1.75rem] bg-gradient-to-br from-white/15 to-white/6 border border-white/20 p-4 shadow-xl backdrop-blur-md shrink-0"
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="card-paper-ink rounded-[1.5rem] p-4 shrink-0"
       >
         <div className="flex items-center justify-between gap-2 mb-1">
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-sky-200/80">
+          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B6153]">
             Room Join Code
           </span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={copyCode}
-              className="px-2.5 py-1 rounded-full bg-white/12 hover:bg-white/20 text-[11px] font-bold text-white inline-flex items-center gap-1 transition cursor-pointer"
+              className="px-2.5 py-1 rounded-full bg-[#EFE8DA] hover:bg-[#E5DCCB] border border-[#1D1A16]/15 text-[11px] font-bold text-[#1D1A16] inline-flex items-center gap-1 transition cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="w-3 h-3 text-emerald-300" />
-                  <span>Copied!</span>
+                  <Check className="w-3 h-3 text-[#255C43]" />
+                  <span>Copied</span>
                 </>
               ) : (
                 <>
@@ -115,7 +115,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
             <button
               type="button"
               onClick={shareInvite}
-              className="px-2.5 py-1 rounded-full bg-sky-400/25 hover:bg-sky-400/35 border border-sky-300/30 text-[11px] font-bold text-sky-100 inline-flex items-center gap-1 transition cursor-pointer"
+              className="px-2.5 py-1 rounded-full bg-[#255C43] hover:bg-[#1E4D38] text-[11px] font-bold text-[#FFFDF9] inline-flex items-center gap-1 transition cursor-pointer"
             >
               <Share2 className="w-3 h-3" />
               <span>Share</span>
@@ -126,25 +126,25 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
         <button
           type="button"
           onClick={copyCode}
-          className="w-full py-1.5 text-center font-display font-bold text-4xl sm:text-[2.75rem] tracking-[0.26em] text-white drop-shadow-[0_3px_10px_rgba(0,0,0,0.35)] cursor-pointer select-all"
+          className="w-full py-2 text-center font-mono-code font-bold text-4xl tracking-[0.26em] text-[#1D1A16] cursor-pointer select-all"
         >
           {state.roomCode}
         </button>
 
-        {/* Compact Settings Summary Chips */}
-        <div className="mt-2.5 pt-2.5 border-t border-white/12 flex flex-wrap items-center justify-center gap-1.5">
-          <span className="px-2.5 py-1 rounded-full bg-rose-500/25 border border-rose-300/25 text-[11px] font-bold text-rose-100">
+        {/* Compact Settings Summary Tags */}
+        <div className="mt-2 pt-2.5 border-t border-dashed border-[#1D1A16]/15 flex flex-wrap items-center justify-center gap-1.5">
+          <span className="px-2.5 py-1 rounded-full bg-[#F6DCD5] text-[11px] font-bold text-[#7A2B18]">
             {state.settings.imposterCount}{' '}
             {state.settings.imposterCount === 1 ? 'Imposter' : 'Imposters'}
           </span>
-          <span className="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/25 text-[11px] font-bold text-amber-100">
+          <span className="px-2.5 py-1 rounded-full bg-[#F5E7C6] text-[11px] font-bold text-[#6B4A09]">
             {roundsLabel}
           </span>
-          <span className="px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/25 text-[11px] font-bold text-emerald-100">
+          <span className="px-2.5 py-1 rounded-full bg-[#DCEAD9] text-[11px] font-bold text-[#1D4E37]">
             {contentLabel}
           </span>
           {state.settings.imposterHint && (
-            <span className="px-2.5 py-1 rounded-full bg-violet-400/25 border border-violet-300/25 text-[11px] font-bold text-violet-100">
+            <span className="px-2.5 py-1 rounded-full bg-[#E5E0EE] text-[11px] font-bold text-[#3D2E5E]">
               Hint On
             </span>
           )}
@@ -154,17 +154,17 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
       {/* Players Header */}
       <div className="mt-4 mb-2 flex items-center justify-between px-1 shrink-0">
         <div className="flex items-center gap-2">
-          <Users className="w-4 h-4 text-sky-300" />
-          <h2 className="font-display font-bold text-lg text-white">
+          <Users className="w-4 h-4 text-[#255C43]" />
+          <h2 className="font-display font-bold text-lg text-[#1D1A16]">
             Players ({state.players.length}/20)
           </h2>
         </div>
         {isHost ? (
-          <span className="text-[11px] font-bold text-white/55">
+          <span className="text-[11px] font-semibold text-[#5C6B5E]">
             Tap a player to manage
           </span>
         ) : (
-          <span className="text-[11px] font-bold text-sky-200/75">
+          <span className="text-[11px] font-semibold text-[#5C6B5E]">
             Waiting for host...
           </span>
         )}
@@ -180,18 +180,18 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
               <motion.button
                 key={p.id}
                 layout
-                initial={{ opacity: 0, scale: 0.88 }}
+                initial={{ opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
                 type="button"
                 disabled={!clickable}
                 onClick={() => clickable && onSelectPlayerForMenu(p)}
-                className={`flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition ${
+                className={`flex items-center gap-2.5 p-2.5 rounded-2xl border-[1.5px] text-left transition ${
                   isYou
-                    ? 'bg-sky-400/18 border-sky-300/45 shadow-md'
-                    : 'bg-white/8 border-white/12'
+                    ? 'bg-[#FFFDF9] border-[#1D1A16] shadow-[0_3px_0_#1D1A16]'
+                    : 'bg-[#FFFDF9]/85 border-[#1D1A16]/14 shadow-2xs'
                 } ${
                   clickable
-                    ? 'hover:bg-white/15 cursor-pointer active:scale-[0.98]'
+                    ? 'hover:bg-[#FFFDF9] hover:border-[#1D1A16]/40 cursor-pointer active:scale-[0.98]'
                     : 'cursor-default'
                 }`}
               >
@@ -203,15 +203,15 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                   connected={p.connected}
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="font-bold text-sm text-white truncate flex items-center gap-1">
+                  <div className="font-bold text-sm text-[#1D1A16] truncate flex items-center gap-1">
                     <span className="truncate">{p.name}</span>
                     {isYou && (
-                      <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-400/30 text-sky-100 shrink-0">
-                        YOU
+                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#DCEAD9] text-[#1D4E37] shrink-0">
+                        You
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] font-semibold text-white/50 truncate">
+                  <div className="text-[11px] font-medium text-[#6B6153] truncate">
                     {!p.connected
                       ? 'Reconnecting...'
                       : p.isHost
@@ -220,7 +220,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                   </div>
                 </div>
                 {clickable && (
-                  <MoreHorizontal className="w-4 h-4 text-white/45 shrink-0" />
+                  <MoreHorizontal className="w-4 h-4 text-[#8B8173] shrink-0" />
                 )}
               </motion.button>
             );
@@ -231,37 +231,33 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
       {/* Bottom Controls */}
       <div className="pt-2 space-y-2.5 shrink-0">
         {isHost ? (
-          <>
-            <div className="flex gap-2.5">
-              <TactileButton
-                variant="glass"
-                size="md"
-                icon={<SlidersHorizontal className="w-4 h-4" />}
-                onClick={onOpenSettings}
-                className="shrink-0"
-              >
-                Settings
-              </TactileButton>
-              <TactileButton
-                variant="emerald"
-                size="md"
-                fullWidth
-                disabled={!canStart}
-                icon={<Play className="w-5 h-5 fill-current" />}
-                onClick={onStartGame}
-              >
-                {canStart
-                  ? 'Start Game'
-                  : `Need ${3 - connectedCount} More`}
-              </TactileButton>
-            </div>
-          </>
+          <div className="flex gap-2.5">
+            <TactileButton
+              variant="paper"
+              size="md"
+              icon={<SlidersHorizontal className="w-4 h-4" />}
+              onClick={onOpenSettings}
+              className="shrink-0"
+            >
+              Settings
+            </TactileButton>
+            <TactileButton
+              variant="forest"
+              size="md"
+              fullWidth
+              disabled={!canStart}
+              icon={<Play className="w-4 h-4 fill-current" />}
+              onClick={onStartGame}
+            >
+              {canStart ? 'Start Game' : `Need ${3 - connectedCount} More`}
+            </TactileButton>
+          </div>
         ) : (
-          <div className="rounded-2xl bg-white/8 border border-white/15 px-4 py-3.5 text-center flex items-center justify-center gap-2">
-            <Crown className="w-4 h-4 text-amber-300 shrink-0" />
-            <span className="text-sm font-bold text-white/85">
+          <div className="rounded-2xl bg-[#FFFDF9] border border-[#1D1A16]/15 px-4 py-3.5 text-center flex items-center justify-center gap-2 shadow-2xs">
+            <Crown className="w-4 h-4 text-[#C9881E] shrink-0" />
+            <span className="text-sm font-semibold text-[#3A3228]">
               Waiting for{' '}
-              <span className="text-amber-300">
+              <span className="font-bold text-[#1D1A16]">
                 {state.players.find((p) => p.isHost)?.name ?? 'Host'}
               </span>{' '}
               to start the game...
